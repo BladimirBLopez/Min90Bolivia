@@ -58,7 +58,32 @@ export default function EnVivoPredicciones() {
     };
   }, []);
 
-  const partidos = datos?.partidos || [];
+  const partidos = useMemo(() => datos?.partidos || [], [datos]);
+  const categoriasConEventos = useMemo(
+    () =>
+      CATEGORIAS.slice(1)
+        .map(([categoria]) => categoria)
+        .filter((categoria) =>
+          partidos.some((partido) => partido.categoria === categoria)
+        ),
+    [partidos]
+  );
+  const categoriasVisibles = [
+    CATEGORIAS[0],
+    ...CATEGORIAS.slice(1).filter(([categoria]) =>
+      categoriasConEventos.includes(categoria)
+    ),
+  ];
+  useEffect(() => {
+    if (
+      categoriaActiva !== "Todos" &&
+      !categoriasConEventos.includes(categoriaActiva)
+    ) {
+      setCategoriaActiva("Todos");
+      setLigaActiva("Todas");
+    }
+  }, [categoriasConEventos, categoriaActiva]);
+
   const ligas = useMemo(() => {
     const disponibles = partidos
       .filter((partido) => categoriaActiva === "Todos" || partido.categoria === categoriaActiva)
@@ -85,11 +110,6 @@ export default function EnVivoPredicciones() {
     setLigaActiva("Todas");
   };
 
-  const resumenCategorias = CATEGORIAS.slice(1).map(([categoria]) => ({
-    categoria,
-    total: partidos.filter((partido) => partido.categoria === categoria).length,
-  }));
-
   return (
     <section aria-labelledby="titulo-en-vivo" className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,.05)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-950 px-4 py-3 text-white">
@@ -111,7 +131,7 @@ export default function EnVivoPredicciones() {
       </div>
 
       <div className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {CATEGORIAS.map(([categoria, icono]) => (
+        {categoriasVisibles.map(([categoria, icono]) => (
           <button
             key={categoria}
             type="button"
@@ -131,7 +151,7 @@ export default function EnVivoPredicciones() {
       {estado !== "listo" ? (
         <p className="px-4 py-8 text-center text-sm text-slate-500">{ESTADO[estado]}</p>
       ) : (
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_220px]">
+        <div>
           <div className="min-w-0">
             {ligas.length > 1 && (
               <div className="flex gap-2 overflow-x-auto border-b border-slate-200 px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -192,27 +212,11 @@ export default function EnVivoPredicciones() {
             )}
           </div>
 
-          <aside className="border-t border-slate-200 bg-slate-50 p-3 lg:border-l lg:border-t-0">
-            <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">Resumen</p>
-            <div className="mt-2 space-y-1.5">
-              {resumenCategorias.map(({ categoria, total }) => (
-                <button
-                  key={categoria}
-                  type="button"
-                  onClick={() => cambiarCategoria(categoria)}
-                  className="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-xs shadow-sm"
-                >
-                  <span className="font-bold text-slate-700">{categoria}</span>
-                  <span className={total ? "font-black text-red-600" : "text-slate-400"}>{total}</span>
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 border-t border-slate-200 pt-3 text-[10px] leading-4 text-slate-500">
-              Datos obtenidos de ESPN mediante una interfaz pública no oficial.
-            </p>
-          </aside>
         </div>
       )}
+      <p className="border-t border-slate-200 px-4 py-2 text-[10px] leading-4 text-slate-500">
+        Datos obtenidos de ESPN mediante una interfaz pública no oficial.
+      </p>
     </section>
   );
 }
