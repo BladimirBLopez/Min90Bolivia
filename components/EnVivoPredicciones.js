@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const ESTADO = {
@@ -22,7 +21,7 @@ export default function EnVivoPredicciones() {
       if (consultando.current) return;
       consultando.current = true;
       try {
-        const respuesta = await fetch("/api/en-vivo-espn", { cache: "no-store" });
+        const respuesta = await fetch("/api/en-vivo-todos", { cache: "no-store" });
         if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
         const nuevo = await respuesta.json();
         if (!activo) return;
@@ -85,9 +84,8 @@ export default function EnVivoPredicciones() {
       ) : (
         <div className="divide-y divide-slate-100">
           {partidos.map((partido) => (
-            <Link
+            <div
               key={`${partido.liga}-${partido.id}`}
-              href={partido.href || "/mas-ligas"}
               className="grid gap-3 px-4 py-3 hover:bg-slate-50 sm:grid-cols-[110px_minmax(0,1fr)_90px]"
             >
               <div className="text-xs">
@@ -105,7 +103,7 @@ export default function EnVivoPredicciones() {
                 <span className="text-slate-300">—</span>
                 <span>{partido.goles?.visitante ?? "-"}</span>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
