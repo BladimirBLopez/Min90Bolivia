@@ -93,57 +93,26 @@ export default function PrediccionesParaHoy() {
     <main className="min-h-screen bg-[#f3f5f7] text-slate-900">
       <Navbar />
 
-      <section className="border-b border-[#D8B45A]/30 bg-[#081827] text-white">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-5 px-4 py-8 sm:px-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B45A]">
-              División Profesional de Bolivia
-            </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-[2.65rem]">
-              Predicciones para hoy
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-              Encuentros y tendencias calculadas con los datos disponibles.
-              Los porcentajes son informativos y no garantizan resultados.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 md:pb-1">
-            <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Partidos</p>
-              <p className="mt-0.5 text-2xl font-black text-[#D8B45A]">{partidos.length}</p>
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-[1180px] px-4 py-4 sm:px-5">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-oro-700">
+                División Profesional de Bolivia
+              </p>
+              <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+                Predicciones para hoy
+              </h1>
             </div>
-            <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fecha</p>
-              <p className="mt-1 text-sm font-bold">{fmtFecha(hoy)}</p>
-            </div>
+            <p className="hidden max-w-xl text-right text-xs leading-5 text-slate-500 sm:block">
+              Tendencias informativas basadas en datos disponibles. No representan cuotas ni garantías.
+            </p>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1180px] px-3 py-6 sm:px-5">
-        <div className="grid gap-5 lg:grid-cols-[210px_minmax(0,1fr)]">
-          <aside className="hidden self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:block">
-            <p className="border-b border-slate-200 bg-slate-50 px-3 py-3 text-xs font-black uppercase tracking-wide text-[#321700]">
-              Mis ligas
-            </p>
-            <Link href="/ligas" className="flex items-center gap-2 border-b border-slate-200 px-3 py-3 text-sm font-semibold hover:bg-oro-50">
-              <span aria-hidden="true">★</span> Bolivia
-            </Link>
-            <p className="border-b border-slate-200 bg-slate-50 px-3 py-3 text-xs font-black uppercase tracking-wide text-[#321700]">
-              Fútbol
-            </p>
-            <Link href="/predicciones-para-hoy" aria-current="page" className="block border-l-4 border-oro-500 bg-oro-50 px-3 py-3 text-sm font-black text-oro-800">
-              Predicciones para hoy
-            </Link>
-            <Link href="/ligas" className="block border-b border-slate-200 px-3 py-3 text-sm hover:bg-oro-50">
-              Ligas
-            </Link>
-            <Link href="/equipos" className="block border-b border-slate-200 px-3 py-3 text-sm hover:bg-oro-50">
-              Equipos
-            </Link>
-          </aside>
-
-          <div className="min-w-0">
+        <div className="min-w-0">
         <EnVivoPredicciones />
 
         {Object.keys(grupos).length > 0 && (
@@ -222,7 +191,6 @@ export default function PrediccionesParaHoy() {
             Índices informativos basados en estadísticas disponibles. No representan cuotas ni garantías.
           </p>
         )}
-          </div>
         </div>
       </section>
     </main>
