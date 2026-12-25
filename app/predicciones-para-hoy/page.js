@@ -146,15 +146,7 @@ export default function PrediccionesParaHoy() {
           <div className="min-w-0">
         <EnVivoPredicciones />
 
-        {Object.keys(grupos).length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-            <p className="text-lg font-black text-[#321700]">Sin partidos para hoy</p>
-            <p className="mt-2 text-sm text-slate-500">Consulta las próximas ligas o vuelve más tarde.</p>
-            <Link href="/ligas" className="mt-5 inline-flex rounded-lg bg-[#321700] px-4 py-2.5 text-sm font-bold text-oro-300">
-              Ver ligas
-            </Link>
-          </div>
-        ) : (
+        {Object.keys(grupos).length > 0 && (
           Object.entries(grupos).map(([fecha, lista]) => (
             <div key={fecha} className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,.05)]">
               <h2 className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black uppercase tracking-wide text-[#321700]">
@@ -225,9 +217,11 @@ export default function PrediccionesParaHoy() {
           ))
         )}
 
-        <p className="text-center text-xs leading-5 text-slate-500">
-          Índices informativos basados en estadísticas disponibles. No representan cuotas ni garantías.
-        </p>
+        {Object.keys(grupos).length > 0 && (
+          <p className="text-center text-xs leading-5 text-slate-500">
+            Índices informativos basados en estadísticas disponibles. No representan cuotas ni garantías.
+          </p>
+        )}
           </div>
         </div>
       </section>
