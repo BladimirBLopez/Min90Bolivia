@@ -93,10 +93,10 @@ export default function PrediccionesParaHoy() {
     <main className="min-h-screen bg-[#f3f5f7] text-slate-900">
       <Navbar />
 
-      <section className="border-b border-oro-400/30 bg-[#321700] text-white">
+      <section className="border-b border-[#D8B45A]/30 bg-[#081827] text-white">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-5 px-4 py-8 sm:px-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-oro-300">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B45A]">
               División Profesional de Bolivia
             </p>
             <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-[2.65rem]">
@@ -108,11 +108,11 @@ export default function PrediccionesParaHoy() {
             </p>
           </div>
           <div className="flex items-center gap-3 md:pb-1">
-            <div className="rounded-lg border border-white/15 bg-white/[0.07] px-4 py-3">
+            <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Partidos</p>
-              <p className="mt-0.5 text-2xl font-black text-oro-300">{partidos.length}</p>
+              <p className="mt-0.5 text-2xl font-black text-[#D8B45A]">{partidos.length}</p>
             </div>
-            <div className="rounded-lg border border-white/15 bg-white/[0.07] px-4 py-3">
+            <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fecha</p>
               <p className="mt-1 text-sm font-bold">{fmtFecha(hoy)}</p>
             </div>

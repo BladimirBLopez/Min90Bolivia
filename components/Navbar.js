@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Activity, CircleDot, Goal, LayoutGrid, Menu, WalletCards, X } from "lucide-react";
 import { GRUPOS_LIGAS } from "@/lib/navegacionLigas";
 
 const links = [
@@ -83,7 +84,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-oro-500 bg-[#321700]/95 text-white shadow-[0_8px_30px_rgba(50,23,0,.24)] backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#D8B45A]/40 bg-[#081827]/95 text-white shadow-[0_10px_35px_rgba(4,12,24,.28)] backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 lg:hidden">
         <button
           type="button"
@@ -94,13 +95,9 @@ export default function Navbar() {
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           aria-controls="menu-movil"
-          className="flex h-10 w-10 items-center justify-center justify-self-start rounded-xl border border-oro-300/60 text-oro-300 active:bg-white/10 lg:hidden"
+          className="flex h-10 w-10 items-center justify-center justify-self-start rounded-xl border border-[#D8B45A]/50 text-[#D8B45A] active:bg-white/10 lg:hidden"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            {open
-              ? <path d="M6 6l12 12M18 6L6 18" />
-              : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
+          {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
         </button>
 
         <Link
@@ -123,18 +120,18 @@ export default function Navbar() {
             <span>Min<span className="text-oro-400">90</span></span>
           </Link>
           <nav aria-label="Acciones principales" className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1 text-sm font-bold">
-            <Link href="/" className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">Inicio</Link>
-            <Link href="/guias" className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">Guías</Link>
-            <Link href="/recarga-ahora" className="rounded-lg bg-oro-400 px-3 py-2 text-[#321700] shadow-sm">Recarga</Link>
+            <Link href="/" className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-white/80 hover:bg-white/10 hover:text-[#D8B45A]"><LayoutGrid size={16} />Inicio</Link>
+            <Link href="/guias" className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-white/80 hover:bg-white/10 hover:text-[#D8B45A]"><Activity size={16} />Guías</Link>
+            <Link href="/recarga-ahora" className="flex items-center gap-1.5 rounded-lg bg-[#D8B45A] px-3 py-2 text-[#081827] shadow-sm"><WalletCards size={16} />Recarga</Link>
           </nav>
         </div>
         <nav aria-label="Deportes" className="mx-auto flex max-w-[1180px] items-center gap-1 overflow-x-auto px-3 py-1.5 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <Link href="/predicciones-para-hoy" className="flex shrink-0 items-center gap-1.5 rounded-md bg-oro-400 px-3 py-2 font-black text-[#321700]" aria-current="page">
-            <span aria-hidden="true">⚽</span> Fútbol
+          <Link href="/predicciones-para-hoy" className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#D8B45A] px-3 py-2 font-black text-[#081827]" aria-current="page">
+            <Goal size={16} /> Fútbol
           </Link>
           {["Baloncesto", "Tenis", "Hockey", "Béisbol", "Fútbol americano", "MMA", "Rugby", "Voleibol", "Balonmano", "Críquet"].map((deporte) => (
             <span key={deporte} title="Próximamente" className="shrink-0 cursor-default rounded-md px-3 py-2 text-white/55">
-              {deporte}
+              <span className="inline-flex items-center gap-1.5"><CircleDot size={14} />{deporte}</span>
             </span>
           ))}
         </nav>

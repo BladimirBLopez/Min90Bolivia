@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Activity, CircleDot, Goal, LayoutGrid, Shield, Trophy } from "lucide-react";
 
 const ESTADO = {
   cargando: "Consultando resultados en vivo...",
@@ -9,14 +10,28 @@ const ESTADO = {
 };
 
 const CATEGORIAS = [
-  ["Todos", "◉"],
-  ["Fútbol", "⚽"],
-  ["Baloncesto", "🏀"],
-  ["Fútbol americano", "🏈"],
-  ["Béisbol", "⚾"],
-  ["Hockey", "🏒"],
-  ["Tenis", "🎾"],
+  ["Todos", "todos"],
+  ["Fútbol", "futbol"],
+  ["Baloncesto", "baloncesto"],
+  ["Fútbol americano", "americano"],
+  ["Béisbol", "beisbol"],
+  ["Hockey", "hockey"],
+  ["Tenis", "tenis"],
 ];
+
+const IconoCategoria = ({ tipo, size = 15 }) => {
+  const iconos = {
+    todos: LayoutGrid,
+    futbol: Goal,
+    baloncesto: CircleDot,
+    americano: Shield,
+    beisbol: Trophy,
+    hockey: Activity,
+    tenis: CircleDot,
+  };
+  const Icono = iconos[tipo] || LayoutGrid;
+  return <Icono size={size} aria-hidden="true" />;
+};
 
 const fechaBolivia = (fecha) => {
   const valor = Date.parse(fecha);
@@ -178,7 +193,7 @@ export default function EnVivoPredicciones() {
       </div>
 
       <div className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {categoriasVisibles.map(([categoria, icono]) => (
+        {categoriasVisibles.map(([categoria, tipo]) => (
           <button
             key={categoria}
             type="button"
@@ -189,7 +204,7 @@ export default function EnVivoPredicciones() {
                 : "border-transparent text-slate-600 hover:text-slate-950"
             }`}
           >
-            <span aria-hidden="true">{icono}</span>
+            <IconoCategoria tipo={tipo} />
             {categoria}
           </button>
         ))}
