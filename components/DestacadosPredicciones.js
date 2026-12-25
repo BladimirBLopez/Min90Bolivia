@@ -39,14 +39,27 @@ export default function DestacadosPredicciones() {
 
   const destacados = useMemo(
     () => partidos
-      .filter((partido) => partido.fase === "pre" || partido.fase === "post")
+      .filter((partido) => partido.fase === "pre")
+      .filter((partido, index, lista) =>
+        lista.findIndex((item) =>
+          item.categoria === partido.categoria &&
+          item.liga === partido.liga
+        ) === index
+      )
       .slice(0, 12),
     [partidos]
   );
-  const proximos = useMemo(
-    () => partidos.filter((partido) => partido.fase === "pre").slice(0, 8),
-    [partidos]
-  );
+  const proximos = useMemo(() => {
+    const idsDestacados = new Set(
+      destacados.map((partido) => `${partido.liga}-${partido.id}`)
+    );
+    return partidos
+      .filter((partido) =>
+        partido.fase === "pre" &&
+        !idsDestacados.has(`${partido.liga}-${partido.id}`)
+      )
+      .slice(0, 8);
+  }, [partidos, destacados]);
 
   const desplazar = (direccion) => {
     carrusel.current?.scrollBy({
