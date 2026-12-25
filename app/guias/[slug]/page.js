@@ -51,7 +51,7 @@ export default async function Guia({ params }) {
               </li>
             ))}
             <li>
-              <Link href="/pronosticos-hoy" className="text-oro-700 hover:underline">Próximos partidos y estadísticas</Link>
+              <Link href="/predicciones-para-hoy" className="text-oro-700 hover:underline">Predicciones y estadísticas de hoy</Link>
             </li>
           </ul>
         </div>

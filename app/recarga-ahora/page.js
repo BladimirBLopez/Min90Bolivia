@@ -175,7 +175,7 @@ export default function RecargaAhora() {
           <div className="mt-5 flex justify-center">
             <WhatsAppButton texto={MSG}>Recarga ahora</WhatsAppButton>
           </div>
-          <Link href="/pronosticos-hoy" className="mt-4 inline-block text-sm text-oro-300 underline">
+          <Link href="/predicciones-para-hoy" className="mt-4 inline-block text-sm text-oro-300 underline">
             Antes, mira los próximos partidos y estadísticas
           </Link>
         </div>
