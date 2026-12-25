@@ -40,8 +40,6 @@ function normalizarEvento(evento, config) {
     evento.status?.type?.state ||
     competencia?.status?.type?.state ||
     "pre";
-  if (fase !== "in") return null;
-
   const equipos = competidores
     .slice(0, 2)
     .map((competidor) => ({
@@ -61,6 +59,9 @@ function normalizarEvento(evento, config) {
     id: String(evento.id),
     categoria: config.categoria,
     liga: config.nombre,
+    deporte: config.deporte,
+    ligaCodigo: config.liga,
+    fase,
     fecha: evento.date || competencia?.date || "",
     minuto:
       evento.status?.displayClock ||
@@ -87,7 +88,8 @@ async function consultar(config) {
   const datos = await respuesta.json();
   return (datos.events || [])
     .map((evento) => normalizarEvento(evento, config))
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, 200);
 }
 
 export async function GET() {

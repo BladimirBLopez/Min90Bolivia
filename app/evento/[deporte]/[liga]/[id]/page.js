@@ -1,0 +1,115 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Navbar from "@/components/Navbar";
+
+export const revalidate = 30;
+
+const seguro = (valor) => {
+  try {
+    return decodeURIComponent(valor);
+  } catch {
+    return valor;
+  }
+};
+
+async function cargarEvento(deporte, liga, id) {
+  const base = `https://site.api.espn.com/apis/site/v2/sports/${deporte}/${liga}`;
+  const marcador = await fetch(`${base}/scoreboard?limit=200`, {
+    next: { revalidate: 30 },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!marcador.ok) return null;
+  const datos = await marcador.json();
+  const evento = (datos.events || []).find((item) => String(item.id) === String(id));
+  if (!evento) return null;
+
+  let detalle = null;
+  try {
+    const respuesta = await fetch(`${base}/summary?event=${encodeURIComponent(id)}`, {
+      next: { revalidate: 30 },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (respuesta.ok) detalle = await respuesta.json();
+  } catch {
+    detalle = null;
+  }
+  return { evento, detalle };
+}
+
+export async function generateMetadata({ params }) {
+  const { deporte, liga } = await params;
+  return { title: `Detalle deportivo · ${seguro(liga)} | Min90 Bolivia` };
+}
+
+export default async function DetalleEvento({ params }) {
+  const parametros = await params;
+  const deporte = seguro(parametros.deporte);
+  const liga = seguro(parametros.liga);
+  const id = seguro(parametros.id);
+  if (!/^[a-z0-9.-]+$/i.test(deporte) || !/^[a-z0-9.-]+$/i.test(liga) || !/^[a-z0-9_-]+$/i.test(id)) {
+    notFound();
+  }
+
+  let cargado = null;
+  try {
+    cargado = await cargarEvento(deporte, liga, id);
+  } catch {
+    cargado = null;
+  }
+  if (!cargado) notFound();
+
+  const { evento, detalle } = cargado;
+  const competencia = evento.competitions?.[0];
+  const equipos = (competencia?.competitors || []).map((competidor) => ({
+    nombre: competidor?.team?.displayName || competidor?.team?.name || "Equipo",
+    goles: competidor?.score ?? "-",
+  }));
+  const fase = evento.status?.type?.state || competencia?.status?.type?.state || "pre";
+  const estado = evento.status?.type?.shortDetail || competencia?.status?.type?.shortDetail || "";
+  const eventos = detalle?.plays || detalle?.header?.competitions?.[0]?.details || [];
+
+  return (
+    <main className="min-h-screen bg-slate-100">
+      <Navbar />
+      <section className="mx-auto max-w-5xl px-4 py-8">
+        <Link href="/predicciones-para-hoy" className="text-sm font-bold text-oro-700">
+          ← Volver a predicciones
+        </Link>
+        <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 bg-slate-950 px-5 py-4 text-center text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-oro-300">{liga}</p>
+            <p className="mt-1 text-sm text-slate-300">{estado}</p>
+          </div>
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-8 text-center">
+            <div>
+              <p className="font-black">{equipos[0]?.nombre || "Local"}</p>
+            </div>
+            <div>
+              <p className="text-4xl font-black text-slate-950">
+                {fase === "pre" ? "VS" : `${equipos[0]?.goles ?? "-"} - ${equipos[1]?.goles ?? "-"}`}
+              </p>
+              {fase === "in" && <p className="mt-2 text-xs font-bold text-red-600">EN VIVO</p>}
+              {fase === "post" && <p className="mt-2 text-xs font-bold text-slate-500">FINAL</p>}
+            </div>
+            <div>
+              <p className="font-black">{equipos[1]?.nombre || "Visitante"}</p>
+            </div>
+          </div>
+        </div>
+
+        {eventos.length > 0 && (
+          <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="font-black">Incidencias disponibles</h2>
+            <p className="mt-2 text-sm text-slate-500">
+              La fuente puede mostrar estadísticas o cronología según el deporte y el partido.
+            </p>
+          </div>
+        )}
+
+        <p className="mt-4 text-center text-xs text-slate-500">
+          Datos obtenidos de ESPN mediante una interfaz pública no oficial.
+        </p>
+      </section>
+    </main>
+  );
+}

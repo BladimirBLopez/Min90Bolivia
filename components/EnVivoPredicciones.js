@@ -18,6 +18,24 @@ const CATEGORIAS = [
   ["Tenis", "🎾"],
 ];
 
+const fechaBolivia = (fecha) => {
+  const valor = Date.parse(fecha);
+  if (!Number.isFinite(valor)) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/La_Paz",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(valor));
+};
+
+const hoyBolivia = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/La_Paz",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+
 export default function EnVivoPredicciones() {
   const [datos, setDatos] = useState(null);
   const [estado, setEstado] = useState("cargando");
@@ -25,6 +43,7 @@ export default function EnVivoPredicciones() {
   const [categoriaActiva, setCategoriaActiva] = useState("Todos");
   const [ligaActiva, setLigaActiva] = useState("Todas");
   const [actualizando, setActualizando] = useState(false);
+  const [vista, setVista] = useState("En vivo");
   const consultando = useRef(false);
 
   useEffect(() => {
@@ -73,10 +92,16 @@ export default function EnVivoPredicciones() {
     () =>
       CATEGORIAS.slice(1)
         .map(([categoria]) => categoria)
-        .filter((categoria) =>
-          partidos.some((partido) => partido.categoria === categoria)
-        ),
-    [partidos]
+        .filter((categoria) => {
+          return partidos.some((partido) => {
+            if (partido.categoria !== categoria) return false;
+            if (vista === "En vivo") return partido.fase === "in";
+            if (vista === "Próximos") return partido.fase === "pre";
+            if (vista === "Resultados") return partido.fase === "post";
+            return fechaBolivia(partido.fecha) === hoyBolivia;
+          });
+        }),
+    [partidos, vista]
   );
   const categoriasVisibles = [
     CATEGORIAS[0],
@@ -102,10 +127,18 @@ export default function EnVivoPredicciones() {
     return ["Todas", ...disponibles];
   }, [partidos, categoriaActiva]);
 
-  const visibles = partidos.filter((partido) =>
-    (categoriaActiva === "Todos" || partido.categoria === categoriaActiva) &&
-    (ligaActiva === "Todas" || partido.liga === ligaActiva)
-  );
+  const visibles = partidos.filter((partido) => {
+    const coincideCategoria =
+      categoriaActiva === "Todos" || partido.categoria === categoriaActiva;
+    const coincideLiga =
+      ligaActiva === "Todas" || partido.liga === ligaActiva;
+    const coincideVista =
+      vista === "En vivo" ? partido.fase === "in"
+        : vista === "Próximos" ? partido.fase === "pre"
+        : vista === "Resultados" ? partido.fase === "post"
+        : fechaBolivia(partido.fecha) === hoyBolivia;
+    return coincideCategoria && coincideLiga && coincideVista;
+  });
 
   const horaActualizacion = actualizacion
     ? new Intl.DateTimeFormat("es-BO", {
@@ -129,10 +162,10 @@ export default function EnVivoPredicciones() {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
           </span>
           <h2 id="titulo-en-vivo" className="text-sm font-black uppercase tracking-[0.16em]">
-            En vivo
+            {vista}
           </h2>
           <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-black">
-            {partidos.length}
+            {visibles.length}
           </span>
         </div>
         <p className="text-[11px] text-slate-300" aria-live="polite">
@@ -158,6 +191,23 @@ export default function EnVivoPredicciones() {
           >
             <span aria-hidden="true">{icono}</span>
             {categoria}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex gap-1 border-b border-slate-200 bg-white px-3">
+        {["En vivo", "Hoy", "Próximos", "Resultados"].map((opcion) => (
+          <button
+            key={opcion}
+            type="button"
+            onClick={() => setVista(opcion)}
+            className={`border-b-2 px-3 py-2.5 text-xs font-bold ${
+              vista === opcion
+                ? "border-red-600 text-red-700"
+                : "border-transparent text-slate-500"
+            }`}
+          >
+            {opcion}
           </button>
         ))}
       </div>
@@ -199,8 +249,9 @@ export default function EnVivoPredicciones() {
                 </div>
                 <div className="divide-y divide-slate-100">
                   {visibles.map((partido) => (
-                    <div
+                    <a
                       key={`${partido.categoria}-${partido.liga}-${partido.id}`}
+                      href={`/evento/${encodeURIComponent(partido.deporte)}/${encodeURIComponent(partido.ligaCodigo)}/${encodeURIComponent(partido.id)}`}
                       className="grid gap-3 px-4 py-3 hover:bg-slate-50 sm:grid-cols-[82px_minmax(0,1fr)_80px]"
                     >
                       <div className="text-xs">
@@ -219,7 +270,7 @@ export default function EnVivoPredicciones() {
                         <span className="text-xs text-slate-300">-</span>
                         <span>{partido.visitante?.goles ?? "-"}</span>
                       </div>
-                    </div>
+                    </a>
                   ))}
                 </div>
               </>
