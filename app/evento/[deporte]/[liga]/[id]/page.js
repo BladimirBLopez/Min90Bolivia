@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import LogoEquipoExterno from "@/components/LogoEquipoExterno";
 
 export const revalidate = 30;
 
@@ -62,6 +63,10 @@ export default async function DetalleEvento({ params }) {
   const competencia = evento.competitions?.[0];
   const equipos = (competencia?.competitors || []).map((competidor) => ({
     nombre: competidor?.team?.displayName || competidor?.team?.name || "Equipo",
+    logo:
+      competidor?.team?.logo ||
+      competidor?.team?.logos?.find((logo) => /^https?:/.test(logo?.href))?.href ||
+      null,
     goles: competidor?.score ?? "-",
   }));
   const fase = evento.status?.type?.state || competencia?.status?.type?.state || "pre";
@@ -81,7 +86,8 @@ export default async function DetalleEvento({ params }) {
             <p className="mt-1 text-sm text-slate-300">{estado}</p>
           </div>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-8 text-center">
-            <div>
+            <div className="flex flex-col items-center gap-3">
+              <LogoEquipoExterno src={equipos[0]?.logo} nombre={equipos[0]?.nombre} className="h-16 w-16" />
               <p className="font-black">{equipos[0]?.nombre || "Local"}</p>
             </div>
             <div>
@@ -91,7 +97,8 @@ export default async function DetalleEvento({ params }) {
               {fase === "in" && <p className="mt-2 text-xs font-bold text-red-600">EN VIVO</p>}
               {fase === "post" && <p className="mt-2 text-xs font-bold text-slate-500">FINAL</p>}
             </div>
-            <div>
+            <div className="flex flex-col items-center gap-3">
+              <LogoEquipoExterno src={equipos[1]?.logo} nombre={equipos[1]?.nombre} className="h-16 w-16" />
               <p className="font-black">{equipos[1]?.nombre || "Visitante"}</p>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import LogoEquipoExterno from "@/components/LogoEquipoExterno";
 
 const detalleHref = (partido) =>
   `/evento/${encodeURIComponent(partido.deporte)}/${encodeURIComponent(partido.ligaCodigo)}/${encodeURIComponent(partido.id)}`;
@@ -97,9 +98,15 @@ export default function DestacadosPredicciones() {
                   <p className="mt-1 text-xs font-bold text-white">{horaPartido(partido.fecha)}</p>
                 </div>
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-5 text-center">
-                  <p className="text-xs font-bold leading-4">{partido.local?.nombre}</p>
+                  <div className="flex min-w-0 flex-col items-center gap-2">
+                    <LogoEquipoExterno src={partido.local?.logo} nombre={partido.local?.nombre} className="h-10 w-10" />
+                    <p className="line-clamp-2 text-xs font-bold leading-4">{partido.local?.nombre}</p>
+                  </div>
                   <p className="text-sm font-black text-slate-400">vs</p>
-                  <p className="text-xs font-bold leading-4">{partido.visitante?.nombre}</p>
+                  <div className="flex min-w-0 flex-col items-center gap-2">
+                    <LogoEquipoExterno src={partido.visitante?.logo} nombre={partido.visitante?.nombre} className="h-10 w-10" />
+                    <p className="line-clamp-2 text-xs font-bold leading-4">{partido.visitante?.nombre}</p>
+                  </div>
                 </div>
                 <div className="border-t border-slate-100 px-3 py-2 text-center text-xs font-bold text-oro-700">
                   Ver partido
@@ -117,9 +124,17 @@ export default function DestacadosPredicciones() {
             {proximos.slice(0, 4).map((partido) => (
               <Link key={`${partido.liga}-${partido.id}-preview`} href={detalleHref(partido)} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-oro-700">{partido.liga}</p>
-                <p className="mt-2 text-sm font-black leading-5">
-                  {partido.local?.nombre} vs {partido.visitante?.nombre}
-                </p>
+                <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+                  <div className="flex min-w-0 flex-col items-center gap-1.5">
+                    <LogoEquipoExterno src={partido.local?.logo} nombre={partido.local?.nombre} className="h-9 w-9" />
+                    <p className="line-clamp-2 text-xs font-black leading-4">{partido.local?.nombre}</p>
+                  </div>
+                  <p className="text-xs font-black text-slate-400">vs</p>
+                  <div className="flex min-w-0 flex-col items-center gap-1.5">
+                    <LogoEquipoExterno src={partido.visitante?.logo} nombre={partido.visitante?.nombre} className="h-9 w-9" />
+                    <p className="line-clamp-2 text-xs font-black leading-4">{partido.visitante?.nombre}</p>
+                  </div>
+                </div>
                 <p className="mt-2 text-xs text-slate-500">
                   {horaPartido(partido.fecha)} · Consulta datos y tendencias disponibles.
                 </p>

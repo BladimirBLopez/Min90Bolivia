@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Activity, CircleDot, Goal, LayoutGrid, Shield, Trophy } from "lucide-react";
+import LogoEquipoExterno from "@/components/LogoEquipoExterno";
 
 const ESTADO = {
   cargando: "Consultando resultados en vivo...",
@@ -238,9 +239,11 @@ export default function EnVivoPredicciones() {
                         <p className="mt-0.5 truncate text-sm font-bold text-slate-700">{partido.visitante?.nombre}</p>
                       </div>
                       <div className="flex items-center justify-end gap-2 text-xl font-black">
+                        <LogoEquipoExterno src={partido.local?.logo} nombre={partido.local?.nombre} className="h-8 w-8" />
                         <span>{partido.local?.goles ?? "-"}</span>
                         <span className="text-xs text-slate-300">-</span>
                         <span>{partido.visitante?.goles ?? "-"}</span>
+                        <LogoEquipoExterno src={partido.visitante?.logo} nombre={partido.visitante?.nombre} className="h-8 w-8" />
                       </div>
                     </a>
                   ))}
