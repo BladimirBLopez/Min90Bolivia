@@ -92,31 +92,43 @@ export default function PrediccionesParaHoy() {
     <main className="min-h-screen bg-[#f3f5f7] text-slate-900">
       <Navbar />
 
-      <section className="border-b-4 border-oro-500 bg-[#321700] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-oro-300">
-            División Profesional de Bolivia
-          </p>
-          <h1 className="mt-1 text-3xl font-black sm:text-4xl">
-            Predicciones para hoy
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
-            Consulta los encuentros de hoy y las tendencias calculadas con
-            estadísticas disponibles. Los índices no garantizan resultados.
-          </p>
+      <section className="border-b border-oro-400/30 bg-[#321700] text-white">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-5 px-4 py-8 sm:px-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-oro-300">
+              División Profesional de Bolivia
+            </p>
+            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-[2.65rem]">
+              Predicciones para hoy
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+              Encuentros y tendencias calculadas con los datos disponibles.
+              Los porcentajes son informativos y no garantizan resultados.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 md:pb-1">
+            <div className="rounded-lg border border-white/15 bg-white/[0.07] px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Partidos</p>
+              <p className="mt-0.5 text-2xl font-black text-oro-300">{partidos.length}</p>
+            </div>
+            <div className="rounded-lg border border-white/15 bg-white/[0.07] px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fecha</p>
+              <p className="mt-1 text-sm font-bold">{fmtFecha(hoy)}</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1180px] px-3 py-6 sm:px-5">
         <div className="grid gap-5 lg:grid-cols-[210px_minmax(0,1fr)]">
-          <aside className="hidden self-start overflow-hidden rounded-lg border border-slate-300 bg-white lg:block">
-            <p className="border-b border-slate-300 bg-slate-100 px-3 py-2 text-xs font-black uppercase tracking-wide text-[#321700]">
+          <aside className="hidden self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:block">
+            <p className="border-b border-slate-200 bg-slate-50 px-3 py-3 text-xs font-black uppercase tracking-wide text-[#321700]">
               Mis ligas
             </p>
             <Link href="/ligas" className="flex items-center gap-2 border-b border-slate-200 px-3 py-3 text-sm font-semibold hover:bg-oro-50">
               <span aria-hidden="true">★</span> Bolivia
             </Link>
-            <p className="border-b border-slate-300 bg-slate-100 px-3 py-2 text-xs font-black uppercase tracking-wide text-[#321700]">
+            <p className="border-b border-slate-200 bg-slate-50 px-3 py-3 text-xs font-black uppercase tracking-wide text-[#321700]">
               Fútbol
             </p>
             <Link href="/predicciones-para-hoy" aria-current="page" className="block border-l-4 border-oro-500 bg-oro-50 px-3 py-3 text-sm font-black text-oro-800">
@@ -131,29 +143,34 @@ export default function PrediccionesParaHoy() {
           </aside>
 
           <div className="min-w-0">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-[#321700] px-3 py-2 text-xs font-bold text-oro-300">
+        <div className="mb-4 flex items-center gap-2 border-b border-slate-200">
+          <span className="border-b-2 border-oro-500 px-3 py-2.5 text-sm font-black text-[#321700]">
             Hoy
           </span>
-          <Link href="/ligas" className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:border-oro-500">
+          <Link href="/ligas" className="px-3 py-2.5 text-sm font-bold text-slate-500 hover:text-oro-700">
             Próximas ligas
           </Link>
-          <Link href="/equipos" className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:border-oro-500">
+          <Link href="/equipos" className="px-3 py-2.5 text-sm font-bold text-slate-500 hover:text-oro-700">
             Equipos
           </Link>
         </div>
 
         {Object.keys(grupos).length === 0 ? (
-          <div className="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
-            No hay partidos próximos disponibles en los datos cargados.
+          <div className="rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <p className="text-lg font-black text-[#321700]">Sin partidos para hoy</p>
+            <p className="mt-2 text-sm text-slate-500">Consulta las próximas ligas o vuelve más tarde.</p>
+            <Link href="/ligas" className="mt-5 inline-flex rounded-lg bg-[#321700] px-4 py-2.5 text-sm font-bold text-oro-300">
+              Ver ligas
+            </Link>
           </div>
         ) : (
           Object.entries(grupos).map(([fecha, lista]) => (
-            <div key={fecha} className="mb-6 overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm">
-              <h2 className="border-b border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-black uppercase tracking-wide text-[#321700]">
-                {fmtFecha(fecha)}
+            <div key={fecha} className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,.05)]">
+              <h2 className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black uppercase tracking-wide text-[#321700]">
+                <span>{fmtFecha(fecha)}</span>
+                <span className="rounded-full bg-[#321700] px-2.5 py-1 text-[10px] text-oro-300">{lista.length} partidos</span>
               </h2>
-              <div className="hidden grid-cols-[70px_minmax(260px,1fr)_55px_55px_55px_70px_70px_34px] items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 text-center text-[11px] font-bold uppercase text-slate-500 md:grid">
+              <div className="hidden grid-cols-[70px_minmax(260px,1fr)_55px_55px_55px_70px_70px_34px] items-center gap-2 border-b border-slate-200 bg-slate-900 px-3 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-slate-300 md:grid">
                 <span>Hora</span>
                 <span className="text-left">Partido</span>
                 <span>Local</span>
@@ -172,7 +189,7 @@ export default function PrediccionesParaHoy() {
                   <Link
                     key={partido.id}
                     href={`/partido/${localSlug}-vs-${visitanteSlug}`}
-                    className="grid grid-cols-[52px_minmax(0,1fr)_34px] items-center gap-2 border-b border-slate-200 px-3 py-3 text-sm last:border-b-0 hover:bg-oro-50 md:grid-cols-[70px_minmax(260px,1fr)_55px_55px_55px_70px_70px_34px]"
+                    className="grid grid-cols-[52px_minmax(0,1fr)_34px] items-center gap-2 border-b border-slate-100 px-3 py-3.5 text-sm last:border-b-0 hover:bg-oro-50/60 md:grid-cols-[70px_minmax(260px,1fr)_55px_55px_55px_70px_70px_34px]"
                   >
                     <span className="text-xs font-bold text-slate-500">
                       {partido.hora || "Por confirmar"}
