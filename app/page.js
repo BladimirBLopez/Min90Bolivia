@@ -24,10 +24,6 @@ const porque = [
 ];
 
 export default function Home() {
-  const acertados = historial.filter((h) => h.estado === "Acertado").length;
-  const total = historial.length;
-  const pct = total ? Math.round((acertados / total) * 100) + "%" : "—";
-
   return (
     <main className="min-h-screen bg-crema text-slate-900">
       <Navbar />
