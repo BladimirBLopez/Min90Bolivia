@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, CircleDot, Goal, LayoutGrid, Menu, WalletCards, X } from "lucide-react";
+import { Activity, Goal, LayoutGrid, Menu, WalletCards, X } from "lucide-react";
 import { GRUPOS_LIGAS } from "@/lib/navegacionLigas";
 
 const links = [
@@ -125,15 +125,10 @@ export default function Navbar() {
             <Link href="/recarga-ahora" className="flex items-center gap-1.5 rounded-lg bg-[#D8B45A] px-3 py-2 text-[#081827] shadow-sm"><WalletCards size={16} />Recarga</Link>
           </nav>
         </div>
-        <nav aria-label="Deportes" className="mx-auto flex max-w-[1180px] items-center gap-1 overflow-x-auto px-3 py-1.5 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav aria-label="Secciones deportivas" className="mx-auto flex max-w-[1180px] items-center gap-1 overflow-x-auto px-3 py-1.5 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link href="/predicciones-para-hoy" className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#D8B45A] px-3 py-2 font-black text-[#081827]" aria-current="page">
             <Goal size={16} /> Fútbol
           </Link>
-          {["Baloncesto", "Tenis", "Hockey", "Béisbol", "Fútbol americano", "MMA", "Rugby", "Voleibol", "Balonmano", "Críquet"].map((deporte) => (
-            <span key={deporte} title="Próximamente" className="shrink-0 cursor-default rounded-md px-3 py-2 text-white/55">
-              <span className="inline-flex items-center gap-1.5"><CircleDot size={14} />{deporte}</span>
-            </span>
-          ))}
         </nav>
       </div>
 

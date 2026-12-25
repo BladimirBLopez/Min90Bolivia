@@ -145,17 +145,6 @@ export default function PrediccionesParaHoy() {
 
           <div className="min-w-0">
         <EnVivoPredicciones />
-        <div className="mb-4 flex items-center gap-2 border-b border-slate-200">
-          <span className="border-b-2 border-oro-500 px-3 py-2.5 text-sm font-black text-[#321700]">
-            Hoy
-          </span>
-          <Link href="/ligas" className="px-3 py-2.5 text-sm font-bold text-slate-500 hover:text-oro-700">
-            Próximas ligas
-          </Link>
-          <Link href="/equipos" className="px-3 py-2.5 text-sm font-bold text-slate-500 hover:text-oro-700">
-            Equipos
-          </Link>
-        </div>
 
         {Object.keys(grupos).length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-white p-10 text-center shadow-sm">
