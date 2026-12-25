@@ -33,29 +33,39 @@ export default function Home() {
       <Navbar />
       
 
-      <section id="inicio" className="relative overflow-hidden bg-[#11100d] text-white">
-        <div className="absolute inset-0 opacity-30" aria-hidden="true">
-          <div className="absolute -left-24 top-16 h-64 w-64 rounded-full border border-oro-400/30" />
-          <div className="absolute -left-8 top-32 h-64 w-64 rounded-full border border-oro-400/20" />
-          <div className="absolute right-[-12%] top-[-35%] h-[520px] w-[520px] rounded-full bg-oro-500/10 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-5 py-14 md:grid-cols-[1.12fr_.88fr] md:py-20">
+      <section id="inicio" className="relative overflow-hidden border-b-4 border-oro-500 bg-[#321700] text-white">
+        <div className="relative mx-auto grid max-w-6xl items-start gap-4 px-4 py-6 md:grid-cols-[210px_minmax(0,1fr)_240px] sm:px-5">
+          <aside className="overflow-hidden rounded-lg border border-white/15 bg-black/15">
+            <p className="border-b border-white/15 bg-black/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-oro-300">
+              Competiciones
+            </p>
+            {[
+              ["⚽", "Bolivia"],
+              ["🇧🇷", "Brasil"],
+              ["🏆", "Nations League"],
+            ].map(([icono, nombre]) => (
+              <button key={nombre} type="button" className="flex w-full items-center gap-2 border-b border-white/10 px-3 py-2.5 text-left text-sm hover:bg-oro-400/10">
+                <span>{icono}</span>
+                <span>{nombre}</span>
+                <span className="ml-auto text-oro-300">›</span>
+              </button>
+            ))}
+          </aside>
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-oro-400/40 bg-oro-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-oro-300">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-oro-400/40 bg-oro-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-oro-300">
               <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
               Bolivia · Brasil · Nations League
             </div>
-            <h1 className="max-w-2xl text-5xl font-black leading-[0.92] sm:text-6xl">
-              El fútbol, <span className="text-oro-400">con contexto.</span>
+            <h1 className="max-w-2xl text-4xl font-black leading-[0.95] sm:text-5xl">
+              Fútbol <span className="text-oro-400">Minuto a minuto</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-xl text-sm leading-6 text-slate-300">
               {EJEMPLO
                 ? "Partidos, estadísticas y tendencias para seguir el fútbol todos los días."
                 : "Pronósticos de fútbol con historial público y seguimiento transparente."}
               {" "}Si quieres jugar, recarga tu cuenta Metabet por WhatsApp al instante.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a href="#pronosticos" className="inline-flex items-center justify-center rounded-full bg-oro-400 px-6 py-3 font-black text-[#17130a] transition hover:bg-oro-300">
                 Ver partidos de hoy
               </a>
