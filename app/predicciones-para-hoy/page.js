@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import EnVivoPredicciones from "@/components/EnVivoPredicciones";
+import DestacadosPredicciones from "@/components/DestacadosPredicciones";
 import { partidos2026, statsEquipo2026, slug2026 } from "@/lib/liga2026";
 import { fechaActualBolivia } from "@/lib/fechaPartidos";
 
@@ -113,7 +114,8 @@ export default function PrediccionesParaHoy() {
 
       <section className="mx-auto max-w-[1180px] px-3 py-6 sm:px-5">
         <div className="min-w-0">
-        <EnVivoPredicciones />
+          <DestacadosPredicciones />
+          <EnVivoPredicciones />
 
         {Object.keys(grupos).length > 0 && (
           Object.entries(grupos).map(([fecha, lista]) => (
