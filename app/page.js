@@ -33,31 +33,86 @@ export default function Home() {
       <Navbar />
       
 
-      <section id="inicio" className="bg-gradient-to-b from-[#1c1500] to-[#0b0b0b] text-white">
-      <div className="mx-auto max-w-5xl px-5 pb-12 pt-14 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-oro-300">Bolivia · Brasil · Nations League</p>
-        <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-          {EJEMPLO ? "Partidos, estadísticas y tendencias de fútbol, todos los días" : "Pronósticos de fútbol, todos los días"}
-        </h1>
-        <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-oro-400" />
-        <p className="mx-auto mt-4 max-w-xl text-slate-200">
-          Estadísticas y tendencias de la liga boliviana, la liga de Brasil y la UEFA Nations League. Si quieres jugar, te cargo Metabet por WhatsApp al instante.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="#pronosticos" className="rounded-full border border-oro-400 px-6 py-3 font-bold text-oro-300 hover:bg-white/10">
-            Ver partidos de hoy
-          </a>
-          <WhatsAppButton>Recargar ahora</WhatsAppButton>
+      <section id="inicio" className="relative overflow-hidden bg-[#11100d] text-white">
+        <div className="absolute inset-0 opacity-30" aria-hidden="true">
+          <div className="absolute -left-24 top-16 h-64 w-64 rounded-full border border-oro-400/30" />
+          <div className="absolute -left-8 top-32 h-64 w-64 rounded-full border border-oro-400/20" />
+          <div className="absolute right-[-12%] top-[-35%] h-[520px] w-[520px] rounded-full bg-oro-500/10 blur-3xl" />
         </div>
-        <p className="mt-4 text-xs text-oro-300">Pago por QR · Atención 24 horas · Recargas al instante</p>
-        {!EJEMPLO && (
-          <div className="mx-auto mt-10 grid max-w-md grid-cols-3 gap-3 text-center">
-          <div className="rounded-xl bg-white/10 p-3"><p className="text-2xl font-bold text-green-400">{acertados}</p><p className="text-xs text-slate-300">Acertados</p></div>
-          <div className="rounded-xl bg-white/10 p-3"><p className="text-2xl font-bold">{total}</p><p className="text-xs text-slate-300">Registrados</p></div>
-          <div className="rounded-xl bg-white/10 p-3"><p className="text-2xl font-bold text-oro-300">{pct}</p><p className="text-xs text-slate-300">Efectividad</p></div>
+
+        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-5 py-14 md:grid-cols-[1.12fr_.88fr] md:py-20">
+          <div>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-oro-400/40 bg-oro-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-oro-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+              Bolivia · Brasil · Nations League
+            </div>
+            <h1 className="max-w-2xl text-5xl font-black leading-[0.92] sm:text-6xl">
+              El fútbol, <span className="text-oro-400">con contexto.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+              {EJEMPLO
+                ? "Partidos, estadísticas y tendencias para seguir el fútbol todos los días."
+                : "Pronósticos de fútbol con historial público y seguimiento transparente."}
+              {" "}Si quieres jugar, recarga tu cuenta Metabet por WhatsApp al instante.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#pronosticos" className="inline-flex items-center justify-center rounded-full bg-oro-400 px-6 py-3 font-black text-[#17130a] transition hover:bg-oro-300">
+                Ver partidos de hoy
+              </a>
+              <WhatsAppButton className="!border !border-green-400/70">Recargar ahora</WhatsAppButton>
+            </div>
+            <p className="mt-4 text-xs text-slate-400">Pago por QR · Atención 24 horas · Recargas al instante</p>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.07] p-5 shadow-2xl backdrop-blur sm:p-6">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-oro-300">Min90 Live</p>
+                <p className="mt-1 text-xl font-black">Cobertura diaria</p>
+              </div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-oro-400/50 text-oro-300">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 20h16M6 17l3-5 3 2 4-7 2 3" />
+                </svg>
+              </span>
+            </div>
+            <div className="mt-5 space-y-3">
+              {[
+                ["Bolivia", "División Profesional"],
+                ["Brasil", "Principales torneos"],
+                ["Europa", "Nations League"],
+              ].map(([pais, competencia], index) => (
+                <div key={pais} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 p-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-oro-400 text-sm font-black text-black">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-bold">{pais}</p>
+                    <p className="truncate text-xs text-slate-400">{competencia}</p>
+                  </div>
+                  <span className="ml-auto text-oro-300">→</span>
+                </div>
+              ))}
+            </div>
+            {!EJEMPLO && (
+              <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-center">
+                <div><p className="text-xl font-black text-green-400">{acertados}</p><p className="text-[11px] text-slate-400">Acertados</p></div>
+                <div><p className="text-xl font-black">{total}</p><p className="text-[11px] text-slate-400">Registrados</p></div>
+                <div><p className="text-xl font-black text-oro-300">{pct}</p><p className="text-[11px] text-slate-400">Efectividad</p></div>
+              </div>
+            )}
+          </div>
         </div>
-        )}
-      </div>
+
+        <div className="relative border-t border-white/10 bg-black/20">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {["Estadísticas actualizadas", "Historial transparente", "Atención por WhatsApp"].map((item) => (
+              <div key={item} className="py-3 text-center text-xs font-semibold text-slate-300 sm:px-4">
+                <span className="mr-2 text-oro-300">✓</span>{item}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <Partidos />
