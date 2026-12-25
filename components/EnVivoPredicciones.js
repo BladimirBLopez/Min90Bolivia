@@ -24,6 +24,7 @@ export default function EnVivoPredicciones() {
   const [actualizacion, setActualizacion] = useState(null);
   const [categoriaActiva, setCategoriaActiva] = useState("Todos");
   const [ligaActiva, setLigaActiva] = useState("Todas");
+  const [actualizando, setActualizando] = useState(false);
   const consultando = useRef(false);
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export default function EnVivoPredicciones() {
     async function actualizar() {
       if (consultando.current) return;
       consultando.current = true;
+      setActualizando(true);
       try {
         const respuesta = await fetch("/api/en-vivo-todos", { cache: "no-store" });
         if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
@@ -41,20 +43,28 @@ export default function EnVivoPredicciones() {
         setActualizacion(nuevo.actualizacion || new Date().toISOString());
         setEstado(Array.isArray(nuevo.partidos) && nuevo.partidos.length ? "listo" : "vacio");
       } catch {
-        if (activo) setEstado("error");
+        if (activo) {
+          setEstado((actual) => actual === "cargando" ? "error" : actual);
+        }
       } finally {
         consultando.current = false;
+        if (activo) setActualizando(false);
       }
     }
 
     actualizar();
     const reloj = setInterval(() => {
       if (!document.hidden) actualizar();
-    }, 60000);
+    }, 30000);
+    const alCambiarVisibilidad = () => {
+      if (!document.hidden) actualizar();
+    };
+    document.addEventListener("visibilitychange", alCambiarVisibilidad);
 
     return () => {
       activo = false;
       clearInterval(reloj);
+      document.removeEventListener("visibilitychange", alCambiarVisibilidad);
     };
   }, []);
 
@@ -125,9 +135,13 @@ export default function EnVivoPredicciones() {
             {partidos.length}
           </span>
         </div>
-        {horaActualizacion && (
-          <p className="text-[11px] text-slate-300">Actualizado {horaActualizacion} · Bolivia</p>
-        )}
+        <p className="text-[11px] text-slate-300" aria-live="polite">
+          {actualizando
+            ? "Actualizando..."
+            : horaActualizacion
+              ? `Actualizado ${horaActualizacion} · Bolivia`
+              : "Consultando actualización"}
+        </p>
       </div>
 
       <div className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
