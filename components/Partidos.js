@@ -269,7 +269,7 @@ export default async function Partidos() {
   const recientes = ligas.flatMap((x) => etiquetar(x.terminados, x.nombre)).sort((p, q) => clave(q).localeCompare(clave(p))).slice(0, 16);
 
   return (
-    <section id="pronosticos" className="mx-auto max-w-5xl px-5 py-10">
+    <section id="pronosticos" className="mx-auto max-w-6xl px-4 py-12 sm:px-5">
       <ActualizadorESPN
         fechas={otrasRespuestas
           .flatMap((r) => r.fechas)
@@ -277,8 +277,11 @@ export default async function Partidos() {
           .join("|")}
         intervalo={90000}
       />
-      <h2 className="mb-1 text-2xl font-extrabold tracking-tight titulo-oro">Partidos y pronósticos</h2>
-      <p className="mb-4 text-sm text-slate-600">Próximos partidos de Bolivia, Brasil y Nations League · hora de Bolivia. Los pronósticos Min90 aparecen en el partido que corresponde.</p>
+      <div className="mb-6 border-l-4 border-oro-500 pl-4">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-oro-700">Calendario deportivo</p>
+        <h2 className="text-3xl font-black tracking-tight text-[#321700] sm:text-4xl">Partidos y pronósticos</h2>
+        <p className="mt-2 max-w-3xl text-sm text-slate-600">Próximos partidos de Bolivia, Brasil y Nations League · hora de Bolivia. Los pronósticos Min90 aparecen en el partido que corresponde.</p>
+      </div>
       {errorOtrasLigas ? (
         <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
           Algunas competiciones de ESPN no pudieron actualizarse.

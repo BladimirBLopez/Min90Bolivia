@@ -74,6 +74,17 @@ export default function Home() {
             <p className="mt-4 text-xs text-slate-400">Pago por QR · Atención 24 horas · Recargas al instante</p>
           </div>
 
+          <aside className="overflow-hidden rounded-lg border border-oro-400/50 bg-[#241100] shadow-2xl">
+            <div className="border-b border-oro-400/30 bg-oro-400 px-4 py-3 text-[#321700]">
+              <p className="text-xs font-black uppercase tracking-[0.18em]">Recarga rápida</p>
+              <p className="mt-1 text-xl font-black">Juega con Min90</p>
+            </div>
+            <div className="p-4">
+              <p className="text-sm leading-6 text-slate-300">Metabet por WhatsApp, pago por QR y atención las 24 horas.</p>
+              <WhatsAppButton className="!mt-4 !w-full !px-3 !text-sm">Recargar ahora</WhatsAppButton>
+            </div>
+          </aside>
+          {/*
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.07] p-5 shadow-2xl backdrop-blur sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
@@ -112,10 +123,11 @@ export default function Home() {
               </div>
             )}
           </div>
+          */}
         </div>
 
-        <div className="relative border-t border-white/10 bg-black/20">
-          <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="relative border-t border-oro-400/30 bg-[#241100]/90">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-oro-400/20 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {["Estadísticas actualizadas", "Historial transparente", "Atención por WhatsApp"].map((item) => (
               <div key={item} className="py-3 text-center text-xs font-semibold text-slate-300 sm:px-4">
                 <span className="mr-2 text-oro-300">✓</span>{item}

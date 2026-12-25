@@ -85,8 +85,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-oro-500 bg-white/95 text-slate-900 shadow-sm backdrop-blur">
-      <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 lg:flex lg:justify-between">
+    <header className="sticky top-0 z-40 border-b-4 border-oro-500 bg-[#321700]/95 text-white shadow-[0_8px_30px_rgba(50,23,0,.24)] backdrop-blur">
+      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 lg:flex lg:justify-between">
         <button
           type="button"
           onClick={() => {
@@ -96,7 +96,7 @@ export default function Navbar() {
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           aria-controls="menu-movil"
-          className="flex h-10 w-10 items-center justify-center justify-self-start rounded-xl border border-oro-500/60 text-oro-700 active:bg-oro-50 lg:hidden"
+          className="flex h-10 w-10 items-center justify-center justify-self-start rounded-xl border border-oro-300/60 text-oro-300 active:bg-white/10 lg:hidden"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open
@@ -112,18 +112,18 @@ export default function Navbar() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-min90.png" alt="Min90 Bolivia" width={40} height={40} className="h-10 w-10 object-contain" />
-          <span>Min<span className="text-oro-600">90</span></span>
+          <span>Min<span className="text-oro-400">90</span></span>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-4 text-sm font-medium text-slate-700 lg:flex">
-          <Link href={links[0][1]} className="hover:text-oro-600">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-1 text-sm font-bold lg:flex">
+          <Link href={links[0][1]} className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">
             Inicio
           </Link>
 
           <details className="group relative">
             <summary className={
-              "flex cursor-pointer list-none items-center gap-1 hover:text-oro-600 [&::-webkit-details-marker]:hidden " +
-              (enSeccionLigas(pathname) ? "font-bold text-oro-700" : "")
+              "flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 [&::-webkit-details-marker]:hidden " +
+              (enSeccionLigas(pathname) ? "bg-oro-400 text-[#321700]" : "text-white/85 hover:bg-white/10 hover:text-oro-300")
             }>
               Ligas
               <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
@@ -144,8 +144,8 @@ export default function Navbar() {
               key={href}
               href={href}
               className={
-                "hover:text-oro-600 " +
-                (href === "/recarga-ahora" ? "font-bold text-oro-700" : "")
+                "rounded-lg px-3 py-2 " +
+                (href === "/recarga-ahora" ? "bg-oro-400 text-[#321700] shadow-sm" : "text-white/85 hover:bg-white/10 hover:text-oro-300")
               }
             >
               {titulo}
@@ -158,12 +158,12 @@ export default function Navbar() {
         <nav
           id="menu-movil"
           aria-label="Menú principal"
-          className="max-h-[calc(100dvh-85px)] overflow-y-auto border-t border-oro-500/30 bg-white px-4 pb-4 pt-2 lg:hidden"
+          className="max-h-[calc(100dvh-85px)] overflow-y-auto border-t border-oro-500/30 bg-[#321700] px-4 pb-4 pt-2 text-white lg:hidden"
         >
           <Link
             href="/#inicio"
             onClick={close}
-            className="block border-b border-slate-200 py-3 text-base text-slate-800"
+            className="block border-b border-white/15 py-3 text-base text-white"
           >
             Inicio
           </Link>
@@ -174,8 +174,8 @@ export default function Navbar() {
             aria-controls="ligas-menu-movil"
             onClick={() => setLigasAbiertas(!ligasAbiertas)}
             className={
-              "flex w-full items-center justify-between border-b border-slate-200 py-3 text-left text-base font-bold " +
-              (enSeccionLigas(pathname) ? "text-oro-700" : "text-slate-800")
+              "flex w-full items-center justify-between border-b border-white/15 py-3 text-left text-base font-bold " +
+              (enSeccionLigas(pathname) ? "text-oro-300" : "text-white")
             }
           >
             <span>🏆 Ligas</span>
@@ -185,7 +185,7 @@ export default function Navbar() {
           <div
             id="ligas-menu-movil"
             hidden={!ligasAbiertas}
-            className="border-b border-slate-200 bg-slate-50 px-3 py-3"
+            className="border-b border-white/15 bg-black/15 px-3 py-3"
           >
             <EnlacesLigas pathname={pathname} onSelect={close} />
           </div>
@@ -196,10 +196,10 @@ export default function Navbar() {
               href={href}
               onClick={close}
               className={
-                "block border-b border-slate-200 py-3 text-base last:border-b-0 " +
+                "block border-b border-white/15 py-3 text-base last:border-b-0 " +
                 (href === "/recarga-ahora"
-                  ? "font-bold text-oro-700"
-                  : "text-slate-800")
+                    ? "font-bold text-oro-300"
+                    : "text-white")
               }
             >
               {titulo}
