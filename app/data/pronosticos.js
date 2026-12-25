@@ -1,4 +1,4 @@
-export const WHATSAPP = "59169356292";
+export const WHATSAPP = "59171674635";
 export const MENSAJE = "Hola, vi Min90 Bolivia y quiero cargar";
 
 // Pon false cuando cargues datos reales
