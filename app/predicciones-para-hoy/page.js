@@ -76,7 +76,7 @@ export default function PrediccionesParaHoy() {
       partido.estado !== "FT" &&
       partido.goles.local === null &&
       partido.goles.visitante === null &&
-      partido.fecha >= hoy
+      partido.fecha === hoy
     )
     .sort((a, b) =>
       `${a.fecha} ${a.hora || ""}`.localeCompare(`${b.fecha} ${b.hora || ""}`)
@@ -101,7 +101,7 @@ export default function PrediccionesParaHoy() {
             Predicciones para hoy
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
-            Consulta los próximos encuentros y las tendencias calculadas con
+            Consulta los encuentros de hoy y las tendencias calculadas con
             estadísticas disponibles. Los índices no garantizan resultados.
           </p>
         </div>

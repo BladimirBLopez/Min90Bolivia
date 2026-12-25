@@ -80,17 +80,22 @@ export default function Home() {
           <h2 className="mt-1 text-3xl font-black text-[#321700]">Categorías principales</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/predicciones-para-hoy" className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-oro-500 hover:shadow-lg">
+            <p className="text-xl font-black text-[#321700] group-hover:text-oro-700">Fútbol</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Predicciones y partidos disponibles de la División Profesional.</p>
+            <span className="mt-4 block font-bold text-oro-700">Ver predicciones →</span>
+          </Link>
+
           {[
-            ["Fútbol", "Partidos, ligas y estadísticas", "/predicciones-para-hoy"],
-            ["Básquet", "Cobertura deportiva disponible", "/mas-ligas"],
-            ["Casino", "Información y atención personalizada", "/recarga-ahora"],
-            ["Apuestas en vivo", "Consulta mercados y eventos", "/pronosticos-hoy"],
-          ].map(([titulo, descripcion, href]) => (
-            <Link key={titulo} href={href} className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-oro-500 hover:shadow-lg">
-              <p className="text-xl font-black text-[#321700] group-hover:text-oro-700">{titulo}</p>
+            ["Básquet", "Consulta disponibilidad y próximos eventos"],
+            ["Casino", "Consulta juegos y atención personalizada"],
+            ["Apuestas en vivo", "Consulta mercados y eventos disponibles"],
+          ].map(([titulo, descripcion]) => (
+            <div key={titulo} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <p className="text-xl font-black text-[#321700]">{titulo}</p>
               <p className="mt-2 text-sm leading-6 text-slate-600">{descripcion}</p>
-              <span className="mt-4 block font-bold text-oro-700">Ver más →</span>
-            </Link>
+              <WhatsAppButton className="!mt-4 !w-full !rounded-lg !px-3 !py-2.5 !text-sm">Consultar por WhatsApp</WhatsAppButton>
+            </div>
           ))}
         </div>
       </section>
@@ -104,14 +109,6 @@ export default function Home() {
       }>
         <AmistososInicio />
       </Suspense>
-
-      <section className="mx-auto max-w-5xl px-5 pb-4">
-        <div className="rounded-2xl bg-gradient-to-r from-green-700 to-green-500 p-5 text-center text-white shadow-md">
-          <p className="text-lg font-extrabold">¿Quieres jugar un partido?</p>
-          <p className="mt-1 text-sm text-green-50">Recarga Metabet por WhatsApp · Pago por QR · Atención 24 horas</p>
-          <div className="mt-3"><WhatsAppButton className="!bg-white !text-green-800 hover:!bg-green-50">Recargar ahora</WhatsAppButton></div>
-        </div>
-      </section>
 
       <Promo />
 
