@@ -6,10 +6,8 @@ import { usePathname } from "next/navigation";
 import { GRUPOS_LIGAS } from "@/lib/navegacionLigas";
 
 const links = [
-  ["Inicio", "/#inicio"],
-  ["Predicciones", "/predicciones-para-hoy"],
+  ["Inicio", "/"],
   ["Guías", "/guias"],
-  ["Calculadora", "/#calculadora"],
   ["Recarga ahora", "/recarga-ahora"],
 ];
 

@@ -112,12 +112,12 @@ export default function PrediccionesParaHoy() {
           <span className="rounded-md bg-[#321700] px-3 py-2 text-xs font-bold text-oro-300">
             Hoy
           </span>
-          <span className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600">
-            Próximos
-          </span>
-          <span className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600">
-            Resultados
-          </span>
+          <Link href="/ligas" className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:border-oro-500">
+            Próximas ligas
+          </Link>
+          <Link href="/equipos" className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:border-oro-500">
+            Equipos
+          </Link>
         </div>
 
         {Object.keys(grupos).length === 0 ? (
