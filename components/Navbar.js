@@ -84,7 +84,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b-4 border-oro-500 bg-[#321700]/95 text-white shadow-[0_8px_30px_rgba(50,23,0,.24)] backdrop-blur">
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 lg:flex lg:justify-between">
+      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 lg:hidden">
         <button
           type="button"
           onClick={() => {
@@ -104,7 +104,7 @@ export default function Navbar() {
         </button>
 
         <Link
-          href="/#inicio"
+          href="/"
           onClick={close}
           className="flex items-center justify-center gap-2 text-xl font-black tracking-tight lg:justify-start lg:text-2xl"
         >
@@ -113,41 +113,29 @@ export default function Navbar() {
           <span>Min<span className="text-oro-400">90</span></span>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-1 text-sm font-bold lg:flex">
-          <Link href={links[0][1]} className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">
-            Inicio
+      </div>
+
+      <div className="hidden lg:block">
+        <div className="relative mx-auto h-14 max-w-[1180px] border-b border-white/10">
+          <Link href="/" onClick={close} className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 text-2xl font-black tracking-tight">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-min90.png" alt="Min90 Bolivia" width={42} height={42} className="h-11 w-11 object-contain" />
+            <span>Min<span className="text-oro-400">90</span></span>
           </Link>
-
-          <details className="group relative">
-            <summary className={
-              "flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 [&::-webkit-details-marker]:hidden " +
-              (enSeccionLigas(pathname) ? "bg-oro-400 text-[#321700]" : "text-white/85 hover:bg-white/10 hover:text-oro-300")
-            }>
-              Ligas
-              <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
-            </summary>
-            <div className="absolute left-0 top-full z-50 mt-3 max-h-[75vh] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
-              <EnlacesLigas
-                pathname={pathname}
-                onSelect={(event) => {
-                  const menu = event.currentTarget.closest("details");
-                  if (menu) menu.open = false;
-                }}
-              />
-            </div>
-          </details>
-
-          {links.slice(1).map(([titulo, href]) => (
-            <Link
-              key={href}
-              href={href}
-              className={
-                "rounded-lg px-3 py-2 " +
-                (href === "/recarga-ahora" ? "bg-oro-400 text-[#321700] shadow-sm" : "text-white/85 hover:bg-white/10 hover:text-oro-300")
-              }
-            >
-              {titulo}
-            </Link>
+          <nav aria-label="Acciones principales" className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1 text-sm font-bold">
+            <Link href="/" className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">Inicio</Link>
+            <Link href="/guias" className="rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-oro-300">Guías</Link>
+            <Link href="/recarga-ahora" className="rounded-lg bg-oro-400 px-3 py-2 text-[#321700] shadow-sm">Recarga</Link>
+          </nav>
+        </div>
+        <nav aria-label="Deportes" className="mx-auto flex max-w-[1180px] items-center gap-1 overflow-x-auto px-3 py-1.5 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Link href="/predicciones-para-hoy" className="flex shrink-0 items-center gap-1.5 rounded-md bg-oro-400 px-3 py-2 font-black text-[#321700]" aria-current="page">
+            <span aria-hidden="true">⚽</span> Fútbol
+          </Link>
+          {["Baloncesto", "Tenis", "Hockey", "Béisbol", "Fútbol americano", "MMA", "Rugby", "Voleibol", "Balonmano", "Críquet"].map((deporte) => (
+            <span key={deporte} title="Próximamente" className="shrink-0 cursor-default rounded-md px-3 py-2 text-white/55">
+              {deporte}
+            </span>
           ))}
         </nav>
       </div>
@@ -159,7 +147,7 @@ export default function Navbar() {
           className="max-h-[calc(100dvh-85px)] overflow-y-auto border-t border-oro-500/30 bg-[#321700] px-4 pb-4 pt-2 text-white lg:hidden"
         >
           <Link
-            href="/#inicio"
+            href="/"
             onClick={close}
             className="block border-b border-white/15 py-3 text-base text-white"
           >

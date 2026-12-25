@@ -107,7 +107,30 @@ export default function PrediccionesParaHoy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-3 py-6 sm:px-5">
+      <section className="mx-auto max-w-[1180px] px-3 py-6 sm:px-5">
+        <div className="grid gap-5 lg:grid-cols-[210px_minmax(0,1fr)]">
+          <aside className="hidden self-start overflow-hidden rounded-lg border border-slate-300 bg-white lg:block">
+            <p className="border-b border-slate-300 bg-slate-100 px-3 py-2 text-xs font-black uppercase tracking-wide text-[#321700]">
+              Mis ligas
+            </p>
+            <Link href="/ligas" className="flex items-center gap-2 border-b border-slate-200 px-3 py-3 text-sm font-semibold hover:bg-oro-50">
+              <span aria-hidden="true">★</span> Bolivia
+            </Link>
+            <p className="border-b border-slate-300 bg-slate-100 px-3 py-2 text-xs font-black uppercase tracking-wide text-[#321700]">
+              Fútbol
+            </p>
+            <Link href="/predicciones-para-hoy" aria-current="page" className="block border-l-4 border-oro-500 bg-oro-50 px-3 py-3 text-sm font-black text-oro-800">
+              Predicciones para hoy
+            </Link>
+            <Link href="/ligas" className="block border-b border-slate-200 px-3 py-3 text-sm hover:bg-oro-50">
+              Ligas
+            </Link>
+            <Link href="/equipos" className="block border-b border-slate-200 px-3 py-3 text-sm hover:bg-oro-50">
+              Equipos
+            </Link>
+          </aside>
+
+          <div className="min-w-0">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-[#321700] px-3 py-2 text-xs font-bold text-oro-300">
             Hoy
@@ -197,6 +220,8 @@ export default function PrediccionesParaHoy() {
         <p className="text-center text-xs leading-5 text-slate-500">
           Índices informativos basados en estadísticas disponibles. No representan cuotas ni garantías.
         </p>
+          </div>
+        </div>
       </section>
     </main>
   );
