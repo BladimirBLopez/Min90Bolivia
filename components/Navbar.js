@@ -7,7 +7,7 @@ import { GRUPOS_LIGAS } from "@/lib/navegacionLigas";
 
 const links = [
   ["Inicio", "/#inicio"],
-  ["Picks gratis", "/pronosticos-hoy"],
+  ["Predicciones", "/predicciones-para-hoy"],
   ["Guías", "/guias"],
   ["Calculadora", "/#calculadora"],
   ["Recarga ahora", "/recarga-ahora"],
