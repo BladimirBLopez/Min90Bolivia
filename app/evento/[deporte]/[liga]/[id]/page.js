@@ -15,15 +15,6 @@ const seguro = (valor) => {
 
 async function cargarEvento(deporte, liga, id) {
   const base = `https://site.api.espn.com/apis/site/v2/sports/${deporte}/${liga}`;
-  const marcador = await fetch(`${base}/scoreboard?limit=200`, {
-    next: { revalidate: 30 },
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!marcador.ok) return null;
-  const datos = await marcador.json();
-  const evento = (datos.events || []).find((item) => String(item.id) === String(id));
-  if (!evento) return null;
-
   let detalle = null;
   try {
     const respuesta = await fetch(`${base}/summary?event=${encodeURIComponent(id)}`, {
@@ -34,6 +25,28 @@ async function cargarEvento(deporte, liga, id) {
   } catch {
     detalle = null;
   }
+
+  const headerCompetencia = detalle?.header?.competitions?.[0];
+  if (headerCompetencia) {
+    return {
+      evento: {
+        id,
+        date: detalle.header?.timeValid ? detalle.header?.competitionDate : (headerCompetencia.date || detalle.header?.date),
+        status: headerCompetencia.status || detalle.header?.status,
+        competitions: [headerCompetencia],
+      },
+      detalle,
+    };
+  }
+
+  const marcador = await fetch(`${base}/scoreboard?limit=200`, {
+    next: { revalidate: 30 },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!marcador.ok) return null;
+  const datos = await marcador.json();
+  const evento = (datos.events || []).find((item) => String(item.id) === String(id));
+  if (!evento) return null;
   return { evento, detalle };
 }
 
@@ -71,7 +84,20 @@ export default async function DetalleEvento({ params }) {
   }));
   const fase = evento.status?.type?.state || competencia?.status?.type?.state || "pre";
   const estado = evento.status?.type?.shortDetail || competencia?.status?.type?.shortDetail || "";
-  const eventos = detalle?.plays || detalle?.header?.competitions?.[0]?.details || [];
+  const eventos = detalle?.plays || [];
+  const estadisticas = detalle?.boxscore?.teams?.[0]?.statistics || [];
+  const fecha = Date.parse(evento.date || "");
+  const fechaTexto = Number.isFinite(fecha)
+    ? new Intl.DateTimeFormat("es-BO", {
+        timeZone: "America/La_Paz",
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(fecha))
+    : "Fecha por confirmar";
+  const sede = competencia?.venue?.fullName || detalle?.gameInfo?.venue?.fullName || "";
 
   return (
     <main className="min-h-screen bg-slate-100">
@@ -84,6 +110,7 @@ export default async function DetalleEvento({ params }) {
           <div className="border-b border-slate-200 bg-slate-950 px-5 py-4 text-center text-white">
             <p className="text-xs font-bold uppercase tracking-wider text-oro-300">{liga}</p>
             <p className="mt-1 text-sm text-slate-300">{estado}</p>
+            <p className="mt-1 text-xs text-slate-400">{fechaTexto}{sede ? ` · ${sede}` : ""}</p>
           </div>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-8 text-center">
             <div className="flex flex-col items-center gap-3">
@@ -103,6 +130,13 @@ export default async function DetalleEvento({ params }) {
             </div>
           </div>
         </div>
+
+        {estadisticas.length > 0 && (
+          <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="font-black">Estadísticas disponibles</h2>
+            <p className="mt-2 text-sm text-slate-500">Los datos mostrados dependen de la cobertura ESPN para este evento.</p>
+          </div>
+        )}
 
         {eventos.length > 0 && (
           <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">

@@ -41,29 +41,28 @@ export default function DestacadosPredicciones() {
     return () => { activo = false; };
   }, []);
 
-  const destacados = useMemo(
+  const proximos = useMemo(
     () => partidos
       .filter((partido) => partido.fase === "pre")
       .filter((partido, index, lista) =>
-        lista.findIndex((item) =>
-          item.liga === partido.liga &&
-          item.id === partido.id
-        ) === index
-      )
+        lista.findIndex((item) => item.liga === partido.liga && item.id === partido.id) === index)
       .slice(0, 12),
     [partidos]
   );
-  const proximos = useMemo(() => {
-    const idsDestacados = new Set(
-      destacados.map((partido) => `${partido.liga}-${partido.id}`)
-    );
-    return partidos
-      .filter((partido) =>
-        partido.fase === "pre" &&
-        !idsDestacados.has(`${partido.liga}-${partido.id}`)
-      )
-      .slice(0, 8);
-  }, [partidos, destacados]);
+  const otrosProximos = useMemo(
+    () => partidos
+      .filter((partido) => partido.fase === "pre")
+      .filter((partido) => !proximos.some((destacado) =>
+        destacado.liga === partido.liga && destacado.id === partido.id))
+      .slice(0, 8),
+    [partidos, proximos]
+  );
+  const resultados = useMemo(
+    () => partidos
+      .filter((partido) => partido.fase === "post")
+      .slice(0, 8),
+    [partidos]
+  );
 
   const desplazar = (direccion) => {
     carrusel.current?.scrollBy({
@@ -72,11 +71,11 @@ export default function DestacadosPredicciones() {
     });
   };
 
-  if (!destacados.length && !proximos.length) return null;
+  if (!proximos.length && !otrosProximos.length && !resultados.length) return null;
 
   return (
     <section className="mb-6 space-y-6">
-      {destacados.length > 0 && (
+      {proximos.length > 0 && (
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-xl font-black text-slate-950">Partidos destacados</h2>
@@ -90,7 +89,7 @@ export default function DestacadosPredicciones() {
             </div>
           </div>
           <div ref={carrusel} className="flex snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {destacados.map((partido) => (
+            {proximos.map((partido) => (
               <Link
                 key={`${partido.liga}-${partido.id}`}
                 href={detalleHref(partido)}
@@ -120,11 +119,11 @@ export default function DestacadosPredicciones() {
         </div>
       )}
 
-      {proximos.length > 0 && (
+      {otrosProximos.length > 0 && (
         <div>
           <h2 className="mb-3 text-xl font-black text-[#C73B4F]">Vista previa</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {proximos.slice(0, 4).map((partido) => (
+            {otrosProximos.slice(0, 4).map((partido) => (
               <Link key={`${partido.liga}-${partido.id}-preview`} href={detalleHref(partido)} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-oro-700">{partido.liga}</p>
                 <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
@@ -142,6 +141,35 @@ export default function DestacadosPredicciones() {
                   {horaPartido(partido.fecha)} · Consulta datos y tendencias disponibles.
                 </p>
                 <p className="mt-3 text-xs font-bold text-oro-700">Ver vista previa →</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {resultados.length > 0 && (
+        <div>
+          <h2 className="mb-3 text-xl font-black text-slate-950">Resultados</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {resultados.map((partido) => (
+              <Link key={`${partido.liga}-${partido.id}-resultado`} href={detalleHref(partido)} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-oro-700">{partido.liga}</p>
+                <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+                  <div className="flex flex-col items-center gap-1.5">
+                    <LogoEquipoExterno src={partido.local?.logo} nombre={partido.local?.nombre} className="h-9 w-9" />
+                    <p className="line-clamp-2 text-xs font-black leading-4">{partido.local?.nombre}</p>
+                  </div>
+                  <div className="text-base font-black">
+                    <span>{partido.local?.goles ?? "-"}</span>
+                    <span className="mx-1 text-slate-300">-</span>
+                    <span>{partido.visitante?.goles ?? "-"}</span>
+                  </div>
+                  <div className="flex flex-col items-center gap-1.5">
+                    <LogoEquipoExterno src={partido.visitante?.logo} nombre={partido.visitante?.nombre} className="h-9 w-9" />
+                    <p className="line-clamp-2 text-xs font-black leading-4">{partido.visitante?.nombre}</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs font-bold text-slate-600">Final · Ver detalles →</p>
               </Link>
             ))}
           </div>
