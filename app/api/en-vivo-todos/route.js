@@ -8,17 +8,29 @@ const CATEGORIAS = [
   { categoria: "Fútbol", deporte: "soccer", liga: "ita.1", nombre: "Serie A" },
   { categoria: "Fútbol", deporte: "soccer", liga: "ger.1", nombre: "Bundesliga" },
   { categoria: "Fútbol", deporte: "soccer", liga: "fra.1", nombre: "Ligue 1" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "usa.1", nombre: "MLS" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "bra.1", nombre: "Brasileirão" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "mex.1", nombre: "Liga MX" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "arg.1", nombre: "Liga Profesional Argentina" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "por.1", nombre: "Primeira Liga" },
+  { categoria: "Fútbol", deporte: "soccer", liga: "ned.1", nombre: "Eredivisie" },
   { categoria: "Fútbol", deporte: "soccer", liga: "conmebol.libertadores", nombre: "Copa Libertadores" },
   { categoria: "Fútbol", deporte: "soccer", liga: "conmebol.sudamericana", nombre: "Copa Sudamericana" },
   { categoria: "Fútbol", deporte: "soccer", liga: "uefa.champions", nombre: "UEFA Champions League" },
   { categoria: "Fútbol", deporte: "soccer", liga: "fifa.friendly", nombre: "Amistosos internacionales" },
   { categoria: "Baloncesto", deporte: "basketball", liga: "nba", nombre: "NBA" },
+  { categoria: "Baloncesto", deporte: "basketball", liga: "wnba", nombre: "WNBA" },
   { categoria: "Baloncesto", deporte: "basketball", liga: "mens-college-basketball", nombre: "NCAA masculino" },
   { categoria: "Fútbol americano", deporte: "football", liga: "nfl", nombre: "NFL" },
+  { categoria: "Fútbol americano", deporte: "football", liga: "college-football", nombre: "NCAA fútbol americano" },
+  { categoria: "Fútbol americano", deporte: "football", liga: "cfl", nombre: "CFL" },
   { categoria: "Béisbol", deporte: "baseball", liga: "mlb", nombre: "MLB" },
+  { categoria: "Béisbol", deporte: "baseball", liga: "college-baseball", nombre: "NCAA béisbol" },
   { categoria: "Hockey", deporte: "hockey", liga: "nhl", nombre: "NHL" },
   { categoria: "Tenis", deporte: "tennis", liga: "atp", nombre: "ATP" },
   { categoria: "Tenis", deporte: "tennis", liga: "wta", nombre: "WTA" },
+  { categoria: "MMA", deporte: "mma", liga: "ufc", nombre: "UFC" },
+  { categoria: "Golf", deporte: "golf", liga: "pga", nombre: "PGA Tour" },
 ];
 
 const numeroMarcador = (valor) => {
@@ -120,6 +132,11 @@ export async function GET() {
       fallidas,
       partidos: partidosUnicos,
     },
-    { headers: { "Cache-Control": "no-store, max-age=0" } }
+    {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+        "Content-Type": "application/json; charset=utf-8",
+      },
+    }
   );
 }

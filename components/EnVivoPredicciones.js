@@ -18,6 +18,8 @@ const CATEGORIAS = [
   ["Béisbol", "beisbol"],
   ["Hockey", "hockey"],
   ["Tenis", "tenis"],
+  ["MMA", "mma"],
+  ["Golf", "golf"],
 ];
 
 const IconoCategoria = ({ tipo, size = 15 }) => {
@@ -29,6 +31,8 @@ const IconoCategoria = ({ tipo, size = 15 }) => {
     beisbol: Trophy,
     hockey: Activity,
     tenis: CircleDot,
+    mma: Shield,
+    golf: Trophy,
   };
   const Icono = iconos[tipo] || LayoutGrid;
   return <Icono size={size} aria-hidden="true" />;

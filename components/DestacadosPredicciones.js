@@ -30,7 +30,10 @@ export default function DestacadosPredicciones() {
         return respuesta.json();
       })
       .then((datos) => {
-        if (activo) setPartidos(Array.isArray(datos.partidos) ? datos.partidos : []);
+        if (activo) setPartidos(
+          (Array.isArray(datos.partidos) ? datos.partidos : [])
+            .filter((partido) => partido.fecha)
+        );
       })
       .catch(() => {
         if (activo) setPartidos([]);
@@ -43,8 +46,8 @@ export default function DestacadosPredicciones() {
       .filter((partido) => partido.fase === "pre")
       .filter((partido, index, lista) =>
         lista.findIndex((item) =>
-          item.categoria === partido.categoria &&
-          item.liga === partido.liga
+          item.liga === partido.liga &&
+          item.id === partido.id
         ) === index
       )
       .slice(0, 12),
