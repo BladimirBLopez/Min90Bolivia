@@ -85,7 +85,30 @@ export default async function DetalleEvento({ params }) {
   const fase = evento.status?.type?.state || competencia?.status?.type?.state || "pre";
   const estado = evento.status?.type?.shortDetail || competencia?.status?.type?.shortDetail || "";
   const eventos = detalle?.plays || [];
-  const estadisticas = detalle?.boxscore?.teams?.[0]?.statistics || [];
+  const estadisticasEquipos = Array.isArray(detalle?.boxscore?.teams)
+    ? detalle.boxscore.teams
+    : [];
+  const nombresEstadisticas = new Map();
+  estadisticasEquipos.forEach((equipo) => {
+    (equipo?.statistics || []).forEach((estadistica) => {
+      nombresEstadisticas.set(
+        estadistica.name,
+        estadistica.label || estadistica.name
+      );
+    });
+  });
+  const filasEstadisticas = [...nombresEstadisticas.keys()].map((clave) => {
+    const local = estadisticasEquipos[0]?.statistics?.find((x) => x.name === clave);
+    const visitante = estadisticasEquipos[1]?.statistics?.find((x) => x.name === clave);
+    return {
+      clave,
+      titulo: nombresEstadisticas.get(clave),
+      local: local?.displayValue ?? "—",
+      visitante: visitante?.displayValue ?? "—",
+    };
+  }).filter((fila) =>
+    fila.local !== "—" || fila.visitante !== "—"
+  );
   const fecha = Date.parse(evento.date || "");
   const fechaTexto = Number.isFinite(fecha)
     ? new Intl.DateTimeFormat("es-BO", {
@@ -131,10 +154,23 @@ export default async function DetalleEvento({ params }) {
           </div>
         </div>
 
-        {estadisticas.length > 0 && (
+        {filasEstadisticas.length > 0 && (
           <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
             <h2 className="font-black">Estadísticas disponibles</h2>
-            <p className="mt-2 text-sm text-slate-500">Los datos mostrados dependen de la cobertura ESPN para este evento.</p>
+            <div className="mt-4 overflow-hidden rounded-lg border border-slate-200">
+              <div className="grid grid-cols-[90px_minmax(0,1fr)_90px] items-center gap-2 bg-slate-950 px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span>{equipos[0]?.nombre || "Local"}</span>
+                <span>Estadística</span>
+                <span>{equipos[1]?.nombre || "Visitante"}</span>
+              </div>
+              {filasEstadisticas.map((fila) => (
+                <div key={fila.clave} className="grid grid-cols-[90px_minmax(0,1fr)_90px] items-center gap-2 border-t border-slate-100 px-3 py-2 text-center text-sm">
+                  <b>{fila.local}</b>
+                  <span className="text-slate-600">{fila.titulo}</span>
+                  <b>{fila.visitante}</b>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
